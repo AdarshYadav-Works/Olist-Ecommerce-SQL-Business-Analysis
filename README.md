@@ -1,6 +1,6 @@
 # Olist E-Commerce Sales & Customer Behavior Analysis
 
-**SQL for Data Analysis | Task 4 | Business Analyst Portfolio Project**
+**SQL for Data Analysis | Business Analyst Portfolio Project**
 
 ![SQL Server](https://img.shields.io/badge/Database-SQL%20Server-CC2927)
 ![T--SQL](https://img.shields.io/badge/Language-T--SQL-2563EB)
@@ -87,7 +87,7 @@ erDiagram
 
 All six foreign key constraints were verified as active and trusted. Referential checks reported zero orphan records for those relationships.
 
-[Database structure](screenshots/01_database_tables.webp) · [Record counts](screenshots/02_database_record_counts.webp) · [Foreign key verification](screenshots/03_foreign_key_relationships.webp)
+[Database structure](Screenshots/01_database_tables.webp) · [Record counts](Screenshots/02_database_record_counts.webp) · [Foreign key verification](Screenshots/03_foreign_key_relationships.webp)
 
 ## Methodology
 
@@ -114,7 +114,7 @@ All six foreign key constraints were verified as active and trusted. Referential
 
 Exceptions are documented rather than automatically treated as errors or deleted. For example, cancelled or unavailable orders may legitimately lack items or delivery dates. The geographical bounding box is an approximate screening rule, not an exact national boundary test.
 
-[Geolocation cleaning](screenshots/04_geolocation_cleaning.webp) · [Final quality assessment](screenshots/05_data_quality_assessment.webp)
+[Geolocation cleaning](Screenshots/04_geolocation_cleaning.webp) · [Final quality assessment](Screenshots/05_data_quality_assessment.webp)
 
 ## Executive business KPIs
 
@@ -137,7 +137,7 @@ Exceptions are documented rather than automatically treated as errors or deleted
 <details open>
 <summary>SQL evidence — executive KPI results</summary>
 
-![Executive business KPI query output](screenshots/07_executive_kpis.webp)
+![Executive business KPI query output](Screenshots/07_executive_kpis.webp)
 
 </details>
 
@@ -158,7 +158,7 @@ Exceptions are documented rather than automatically treated as errors or deleted
 | Sports & Leisure | R$954,852.55 | 7.22% |
 | Computers & Accessories | R$888,724.61 | 6.72% |
 
-[Monthly trends](screenshots/08_monthly_sales_trends.webp) · [Product category performance](screenshots/09_product_category_performance.webp)
+[Monthly trends](Screenshots/08_monthly_sales_trends.webp) · [Product category performance](Screenshots/09_product_category_performance.webp)
 
 ### 2. Customer behavior, RFM and retention
 
@@ -185,13 +185,13 @@ The 19 reported monthly cohorts span January 2017 to July 2018. Observable Month
 <details>
 <summary>SQL evidence — customer behavior and cohort analysis</summary>
 
-![Customer purchasing behavior](screenshots/10_customer_behavior.webp)
+![Customer purchasing behavior](Screenshots/10_customer_behavior.webp)
 
-![Customer cohort retention](screenshots/16_cohort_retention.webp)
+![Customer cohort retention](Screenshots/16_cohort_retention.webp)
 
 </details>
 
-[RFM segmentation](screenshots/14_rfm_segmentation.webp)
+[RFM segmentation](Screenshots/14_rfm_segmentation.webp)
 
 ### 3. Seller and product concentration
 
@@ -205,7 +205,7 @@ Of 3,095 registered sellers, 2,970 had delivered sales during the observed perio
 
 Seller concentration presents an opportunity for strategic partner support as well as a dependency risk. The Pareto principle is evaluated empirically rather than assumed to hold for every entity.
 
-[Seller performance](screenshots/12_seller_performance.webp) · [Pareto analysis](screenshots/15_pareto_analysis.webp)
+[Seller performance](Screenshots/12_seller_performance.webp) · [Pareto analysis](Screenshots/15_pareto_analysis.webp)
 
 ### 4. Delivery and customer satisfaction
 
@@ -219,13 +219,13 @@ Among 96,470 delivered orders with valid dates, 89,936 were on time and 6,534 we
 
 Late deliveries were associated with lower ratings. This relationship does not, by itself, establish causality.
 
-![Delivery performance and customer satisfaction](screenshots/13_delivery_customer_satisfaction.webp)
+![Delivery performance and customer satisfaction](Screenshots/13_delivery_customer_satisfaction.webp)
 
 ### 5. Regional sales and logistics
 
 São Paulo contributed 38.33% of delivered GMV, followed by Rio de Janeiro (13.31%) and Minas Gerais (11.74%). The three states together accounted for approximately 63.38% of GMV. Alagoas showed a 21.41% late delivery rate (85 of 397 valid deliveries), compared with 6.77% overall.
 
-[Regional sales and delivery performance](screenshots/17_regional_performance.webp)
+[Regional sales and delivery performance](Screenshots/17_regional_performance.webp)
 
 ### 6. Payment behavior and reconciliation
 
@@ -251,7 +251,7 @@ The reconciliation compares aggregated recorded payments against merchandise GMV
 
 The net calculation treats the missing recorded payment as zero, while the absolute difference excludes the missing-payment order. Differences require investigation; they are not evidence of fraud or confirmed financial loss.
 
-[Payment methods](screenshots/11_payment_analysis.webp) · [Installments](screenshots/11_payment_analysis_part2.webp) · [Financial reconciliation](screenshots/18_financial_reconciliation.webp)
+[Payment methods](Screenshots/11_payment_analysis.webp) · [Installments](Screenshots/11_payment_analysis_part2.webp) · [Financial reconciliation](Screenshots/18_financial_reconciliation.webp)
 
 ## Reusable SQL analytical view
 
@@ -271,7 +271,7 @@ GROUP BY customer_state
 ORDER BY Total_GMV DESC;
 ```
 
-[View validation evidence](screenshots/19_order_summary_view.png)
+[View validation evidence](Screenshots/19_order_summary_view.png)
 
 ## SQL performance optimization
 
@@ -313,15 +313,15 @@ SET STATISTICS TIME OFF;
 
 **Before — Clustered Index Scan**
 
-![Baseline execution plan](screenshots/21_before_execution_plan.png)
+![Baseline execution plan](Screenshots/21_before_execution_plan.png)
 
 **After — Non-Clustered Index Seek**
 
-![Optimized execution plan](screenshots/23_after_execution_plan.png)
+![Optimized execution plan](Screenshots/23_after_execution_plan.png)
 
 </details>
 
-[Index verification](screenshots/20_index_optimization.png) · [Original baseline statistics](screenshots/22_before_statistics.txt) · [Original optimized statistics](screenshots/24_after_statistics.txt)
+[Index verification](Screenshots/20_index_optimization.png) · [Original baseline statistics](Screenshots/22_before_statistics.txt) · [Original optimized statistics](Screenshots/24_after_statistics.txt)
 
 ## Strategic recommendations
 
@@ -340,7 +340,7 @@ These are proposed actions for testing, not implemented interventions or measure
 ## Repository structure
 
 ```text
-Task_4_SQL_Analysis/
+Olist-Ecommerce-SQL-Business-Analysis/
 ├── README.md
 ├── SQL/
 │   ├── 01_database_creation.sql
@@ -351,13 +351,16 @@ Task_4_SQL_Analysis/
 │   ├── 31_advanced_subqueries_and_joins.sql
 │   ├── 32_order_summary_view.sql
 │   └── 33_index_and_query_optimization.sql
-├── screenshots/
+├── Screenshots/
 │   ├── 07_executive_kpis.webp
 │   ├── 21_before_execution_plan.png
 │   ├── 22_before_statistics.txt
 │   ├── 23_after_execution_plan.png
 │   └── 24_after_statistics.txt
-└── documentation/                 # Supporting reports, when added
+└── Documentation/
+    ├── Business_Analysis_Report.docx
+    ├── Interview_Preparation_Guide.docx
+    └── SQL_Learning_Guide.docx
 ```
 
 The nine source CSV files can be downloaded separately from Kaggle. Raw data does not need to be committed to the repository. Review the dataset's usage terms before redistribution.
@@ -374,6 +377,12 @@ The nine source CSV files can be downloaded separately from Kaggle. Raw data doe
 | 26–31 | RFM, Pareto, cohort, regional, payment reconciliation and advanced joins/subqueries |
 | 32 | Reusable analytical view and validation |
 | 33 | Index creation, performance measurement and results |
+
+## Project documentation
+
+- [Business Analysis Report](Documentation/Business_Analysis_Report.docx) — project findings and business recommendations.
+- [SQL Learning Guide](Documentation/SQL_Learning_Guide.docx) — methodology, SQL concepts and examples.
+- [Interview Preparation Guide](Documentation/Interview_Preparation_Guide.docx) — project-specific questions and answers.
 
 ## How to reproduce the analysis
 
@@ -402,4 +411,4 @@ Future extensions include a Power BI executive dashboard, deeper customer retent
 
 This project demonstrates the ability to translate business questions into structured SQL analysis, validate relational data, communicate findings, and improve reporting efficiency using measured technical evidence. The strongest opportunities identified are customer retention, delivery reliability, seller concentration management and financial exception monitoring.
 
-*Independent learning / internship portfolio analysis using the public Olist dataset; not an official Olist business report.*
+*Portfolio analysis using the public Olist dataset; not an official Olist business report.*
